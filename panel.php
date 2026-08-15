@@ -91,7 +91,9 @@ $apellido = $_SESSION["apellido"] ?? "";
                 <span>Juzgados</span>
 
             </a>
-
+                    <a href="audiencia/audiencia_listar.php">
+                        📅 Audiencias
+                    </a>
 
             <a href="#">
 

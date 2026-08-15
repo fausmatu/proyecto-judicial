@@ -13,12 +13,15 @@ if (!isset($_SESSION["id_usuario"])) {
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Registrar juzgado | Sistema Judicial</title>
 
     <link rel="stylesheet" href="../estilos.css">
+
 </head>
 
 <body>
@@ -35,7 +38,9 @@ if (!isset($_SESSION["id_usuario"])) {
 
         </div>
 
+
         <form action="juzgado_guardar.php" method="POST" class="formulario">
+
 
             <label for="codigo">
                 Código
@@ -45,6 +50,7 @@ if (!isset($_SESSION["id_usuario"])) {
                 type="text"
                 id="codigo"
                 name="codigo"
+                required
             >
 
 
@@ -56,6 +62,7 @@ if (!isset($_SESSION["id_usuario"])) {
                 type="text"
                 id="nombre"
                 name="nombre"
+                required
             >
 
 
@@ -67,6 +74,7 @@ if (!isset($_SESSION["id_usuario"])) {
                 type="text"
                 id="direccion"
                 name="direccion"
+                required
             >
 
 
@@ -78,14 +86,50 @@ if (!isset($_SESSION["id_usuario"])) {
                 type="text"
                 id="juez_cargo"
                 name="juez_cargo"
+                required
             >
+
+
+            <label for="fuero">
+                Fuero
+            </label>
+
+            <select
+                id="fuero"
+                name="fuero"
+                required
+            >
+
+                <option value="">
+                    Seleccionar fuero
+                </option>
+
+                <option value="Civil y Comercial">
+                    Civil y Comercial
+                </option>
+
+                <option value="Penal">
+                    Penal
+                </option>
+
+                <option value="Laboral">
+                    Laboral
+                </option>
+
+                <option value="Familia">
+                    Familia
+                </option>
+
+            </select>
 
 
             <button type="submit" class="boton">
                 Guardar juzgado
             </button>
 
+
         </form>
+
 
         <a href="juzgado_listar.php" class="volver-panel">
             ← Volver a juzgados

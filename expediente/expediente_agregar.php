@@ -10,18 +10,26 @@ if (!isset($_SESSION["id_usuario"])) {
 include("../conexion.php");
 
 $clientes = $conexion->query(
-    "SELECT id_cliente, nombre, apellido FROM cliente ORDER BY nombre, apellido"
+    "SELECT id_cliente, nombre, apellido
+     FROM cliente
+     ORDER BY nombre, apellido"
 );
 
 $abogados = $conexion->query(
-    "SELECT id_abogado, nombre, apellido FROM abogados ORDER BY nombre, apellido"
+    "SELECT id_abogado, nombre, apellido
+     FROM abogadoS
+     ORDER BY nombre, apellido"
 );
 
-$juzgados = $conexion->query(
-    "SELECT id_juzgado, nombre FROM juzgado ORDER BY nombre"
+$fueros = $conexion->query(
+    "SELECT DISTINCT fuero
+     FROM juzgado
+     WHERE fuero IS NOT NULL
+     AND fuero <> ''
+     ORDER BY fuero"
 );
 
-if (!$clientes || !$abogados || !$juzgados) {
+if (!$clientes || !$abogados || !$fueros) {
     die("Error al cargar los datos: " . $conexion->error);
 }
 
@@ -56,7 +64,9 @@ if (!$clientes || !$abogados || !$juzgados) {
 
         </div>
 
+
         <form action="expediente_guardar.php" method="POST" class="formulario">
+
 
             <label for="numero">
                 Número de expediente
@@ -66,6 +76,7 @@ if (!$clientes || !$abogados || !$juzgados) {
                 type="text"
                 id="numero"
                 name="numero"
+                placeholder="Ingrese el número"
                 required
             >
 
@@ -78,6 +89,7 @@ if (!$clientes || !$abogados || !$juzgados) {
                 type="text"
                 id="caratula"
                 name="caratula"
+                placeholder="Ingrese la carátula"
                 required
             >
 
@@ -115,7 +127,7 @@ if (!$clientes || !$abogados || !$juzgados) {
 
 
             <label for="id_abogado">
-                Abogado
+                Abogado defensor
             </label>
 
             <select
@@ -146,29 +158,25 @@ if (!$clientes || !$abogados || !$juzgados) {
             </select>
 
 
-            <label for="id_juzgado">
-                Juzgado
+            <label for="fuero">
+                Fuero
             </label>
 
             <select
-                id="id_juzgado"
-                name="id_juzgado"
+                id="fuero"
+                name="fuero"
                 required
             >
 
                 <option value="">
-                    Seleccionar juzgado
+                    Seleccionar fuero
                 </option>
 
-                <?php while ($juzgado = $juzgados->fetch_assoc()): ?>
+                <?php while ($fuero = $fueros->fetch_assoc()): ?>
 
-                    <option value="<?php echo $juzgado["id_juzgado"]; ?>">
+                    <option value="<?php echo htmlspecialchars($fuero["fuero"]); ?>">
 
-                        <?php
-                        echo htmlspecialchars(
-                            $juzgado["nombre"]
-                        );
-                        ?>
+                        <?php echo htmlspecialchars($fuero["fuero"]); ?>
 
                     </option>
 
@@ -177,11 +185,17 @@ if (!$clientes || !$abogados || !$juzgados) {
             </select>
 
 
-            <button type="submit" class="boton">
-                Guardar expediente
+            <button
+                type="submit"
+                name="sortear_juzgado"
+                class="boton"
+            >
+                ⚖️ Sortear Juzgado
             </button>
 
+
         </form>
+
 
         <a href="expediente_listar.php" class="volver-panel">
             ← Volver a expedientes
