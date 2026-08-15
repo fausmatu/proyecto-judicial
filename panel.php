@@ -41,7 +41,6 @@ $nombre = $_SESSION["nombre"] ?? "Usuario";
             min-height: 100vh;
         }
 
-        /* MENÚ */
 
         .sidebar {
             width: 268px;
@@ -116,8 +115,7 @@ $nombre = $_SESSION["nombre"] ?? "Usuario";
             font-size: 15px;
         }
 
-        /* CONTENIDO */
-
+        
         .contenido {
             margin-left: 268px;
             width: calc(100% - 268px);
@@ -212,8 +210,7 @@ $nombre = $_SESSION["nombre"] ?? "Usuario";
             font-size: 16px;
         }
 
-        /* TARJETAS */
-
+  
         .tarjetas {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -348,7 +345,6 @@ $nombre = $_SESSION["nombre"] ?? "Usuario";
                 <span>Juzgados</span>
             </a>
 
-            <!-- AUDIENCIAS -->
 
             <a href="audiencia/audiencia_listar.php">
                 📅
@@ -370,12 +366,12 @@ $nombre = $_SESSION["nombre"] ?? "Usuario";
     </aside>
 
 
-    <!-- CONTENIDO -->
+ 
 
     <main class="contenido">
 
 
-        <!-- BARRA SUPERIOR -->
+      
 
         <header class="barra-superior">
 
@@ -415,12 +411,10 @@ $nombre = $_SESSION["nombre"] ?? "Usuario";
         </header>
 
 
-        <!-- CONTENIDO PRINCIPAL -->
-
         <div class="contenido-principal">
 
 
-            <!-- BIENVENIDA -->
+   
 
             <section class="bienvenida">
 
@@ -443,13 +437,12 @@ $nombre = $_SESSION["nombre"] ?? "Usuario";
             </section>
 
 
-            <!-- TARJETAS -->
+    
 
             <section class="tarjetas">
 
 
-                <!-- ABOGADOS -->
-
+                
                 <a
                     href="abogado/abogado_listar.php"
                     class="tarjeta"
@@ -478,7 +471,6 @@ $nombre = $_SESSION["nombre"] ?? "Usuario";
                 </a>
 
 
-                <!-- CLIENTES -->
 
                 <a
                     href="cliente/cliente_listar.php"
@@ -508,7 +500,6 @@ $nombre = $_SESSION["nombre"] ?? "Usuario";
                 </a>
 
 
-                <!-- EXPEDIENTES -->
 
                 <a
                     href="expediente/expediente_listar.php"
@@ -538,7 +529,7 @@ $nombre = $_SESSION["nombre"] ?? "Usuario";
                 </a>
 
 
-                <!-- JUZGADOS -->
+         
 
                 <a
                     href="juzgado/juzgado_listar.php"
@@ -568,7 +559,7 @@ $nombre = $_SESSION["nombre"] ?? "Usuario";
                 </a>
 
 
-                <!-- AUDIENCIAS -->
+     
 
                 <a
                     href="audiencia/audiencia_listar.php"

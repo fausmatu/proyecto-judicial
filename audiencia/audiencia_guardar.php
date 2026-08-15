@@ -41,7 +41,6 @@ if (
 
 
 
-
 $sql_juzgado = "
     SELECT id_audiencia
     FROM audiencia
@@ -86,7 +85,6 @@ if ($resultado_juzgado->num_rows > 0) {
 
 
 $stmt_juzgado->close();
-
 
 
 
@@ -193,6 +191,7 @@ if ($resultado_abogado_audiencia->num_rows > 0) {
 
 
 $stmt_abogado_audiencia->close();
+
 
 
 $sql = "

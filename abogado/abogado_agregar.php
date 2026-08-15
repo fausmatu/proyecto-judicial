@@ -101,8 +101,7 @@ if (!isset($_SESSION["id_usuario"])) {
         </form>
 
 
-        <a href="../panel.php"
-           class="volver-panel">
+        <a href="../panel.php"  class="volver-panel">
 
             ← Volver al inicio
 
