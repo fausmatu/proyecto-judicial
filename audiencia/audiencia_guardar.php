@@ -40,11 +40,6 @@ if (
 }
 
 
-/*
-    VALIDAR QUE EL JUZGADO
-    NO TENGA OTRA AUDIENCIA
-    EN LA MISMA FECHA Y HORA
-*/
 
 $sql_juzgado = "
     SELECT id_audiencia
@@ -92,9 +87,6 @@ if ($resultado_juzgado->num_rows > 0) {
 $stmt_juzgado->close();
 
 
-/*
-    OBTENER EL ABOGADO DEL EXPEDIENTE
-*/
 
 $sql_abogado = "
     SELECT id_abogado
@@ -140,11 +132,6 @@ $id_abogado = intval($datos_abogado["id_abogado"]);
 $stmt_abogado->close();
 
 
-/*
-    VALIDAR QUE EL ABOGADO
-    NO TENGA OTRA AUDIENCIA
-    EL MISMO DÍA Y HORA
-*/
 
 $sql_abogado_audiencia = "
     SELECT a.id_audiencia
@@ -206,9 +193,6 @@ if ($resultado_abogado_audiencia->num_rows > 0) {
 $stmt_abogado_audiencia->close();
 
 
-/*
-    GUARDAR AUDIENCIA
-*/
 
 $sql = "
     INSERT INTO audiencia
